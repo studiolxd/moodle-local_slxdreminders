@@ -19,6 +19,7 @@ namespace local_slxdreminders\output;
 use local_slxdreminders\manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(course_summary::class)]
 /**
  * Tests for the summary of the reminders sent in a course and the page templates.
  *
@@ -27,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_slxdreminders\output\course_summary
  */
-#[CoversClass(course_summary::class)]
 final class course_summary_test extends \advanced_testcase {
     /**
      * Renderer used by the tests.

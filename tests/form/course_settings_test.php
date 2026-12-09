@@ -18,6 +18,7 @@ namespace local_slxdreminders\form;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(course_settings::class)]
 /**
  * Tests for the per-course settings form.
  *
@@ -26,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_slxdreminders\form\course_settings
  */
-#[CoversClass(course_settings::class)]
 final class course_settings_test extends \advanced_testcase {
     /**
      * Submitted values are returned as data.

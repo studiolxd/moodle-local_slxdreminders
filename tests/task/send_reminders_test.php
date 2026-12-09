@@ -18,6 +18,7 @@ namespace local_slxdreminders\task;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(send_reminders::class)]
 /**
  * Tests for the scheduled task that sends the reminders.
  *
@@ -26,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_slxdreminders\task\send_reminders
  */
-#[CoversClass(send_reminders::class)]
 final class send_reminders_test extends \advanced_testcase {
     /**
      * The task is registered with its name.

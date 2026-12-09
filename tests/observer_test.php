@@ -18,6 +18,7 @@ namespace local_slxdreminders;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(observer::class)]
 /**
  * Tests for the event observers.
  *
@@ -26,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_slxdreminders\observer
  */
-#[CoversClass(observer::class)]
 final class observer_test extends \advanced_testcase {
     /**
      * Creates two users with reminders logged in two courses, and settings for both courses.

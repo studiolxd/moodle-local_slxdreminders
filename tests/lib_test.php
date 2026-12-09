@@ -18,6 +18,7 @@ namespace local_slxdreminders;
 
 use PHPUnit\Framework\Attributes\CoversFunction;
 
+#[CoversFunction('local_slxdreminders_extend_navigation_course')]
 /**
  * Tests for the callbacks in lib.php.
  *
@@ -26,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversFunction;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     ::local_slxdreminders_extend_navigation_course
  */
-#[CoversFunction('local_slxdreminders_extend_navigation_course')]
 final class lib_test extends \advanced_testcase {
     #[\Override]
     public static function setUpBeforeClass(): void {

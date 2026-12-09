@@ -18,6 +18,7 @@ namespace local_slxdreminders;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(manager::class)]
 /**
  * Tests for the reminder manager.
  *
@@ -26,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_slxdreminders\manager
  */
-#[CoversClass(manager::class)]
 final class manager_test extends \advanced_testcase {
     /**
      * Adds an entry to the log of reminders sent.
