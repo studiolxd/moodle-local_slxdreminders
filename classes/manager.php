@@ -603,7 +603,23 @@ class manager {
         return (object) [
             'coursename' => s($placeholders['{coursename}']),
             'sitename' => s($placeholders['{sitename}']),
-            'preferencesurl' => (new \moodle_url('/message/notificationpreferences.php'))->out(false),
+        ];
+    }
+
+    /**
+     * Footer of the e-mail: why the learner gets it, and the link to switch these notices off.
+     *
+     * The two parts are separate so that a theme whose e-mail layout already links to the notification
+     * preferences can leave the second one out.
+     *
+     * @param array $placeholders
+     * @return array footer and footerpreferences, as HTML.
+     */
+    protected function get_footer(array $placeholders): array {
+        $url = (new \moodle_url('/message/notificationpreferences.php'))->out(false);
+        return [
+            'footer' => get_string('emailfooter', 'local_slxdreminders', $this->get_footer_params($placeholders)),
+            'footerpreferences' => get_string('emailfooterpreferences', 'local_slxdreminders', $url),
         ];
     }
 
@@ -629,8 +645,7 @@ class manager {
             'body' => $bodyhtml,
             'buttonurl' => $placeholders['{courseurl}'],
             'buttontext' => get_string('emailbutton', 'local_slxdreminders'),
-            'footer' => get_string('emailfooter', 'local_slxdreminders', $this->get_footer_params($placeholders)),
-        ]);
+        ] + $this->get_footer($placeholders));
     }
 
     /**
@@ -643,6 +658,7 @@ class manager {
      */
     protected function render_email_text(string $type, string $bodyhtml, array $placeholders): string {
         global $OUTPUT;
+        $footer = $this->get_footer($placeholders);
         $text = $OUTPUT->render_from_template('local_slxdreminders/email_text', [
             'lang' => current_language(),
             'sitename' => $placeholders['{sitename}'],
@@ -650,7 +666,7 @@ class manager {
             'bodytext' => html_to_text(self::strip_emphasis($bodyhtml)),
             'buttonurl' => $placeholders['{courseurl}'],
             'buttontext' => get_string('emailbutton', 'local_slxdreminders'),
-            'footertext' => html_to_text(get_string('emailfooter', 'local_slxdreminders', $this->get_footer_params($placeholders))),
+            'footertext' => html_to_text($footer['footer'] . ' ' . $footer['footerpreferences']),
         ]);
         return rtrim(str_replace("\r\n", "\n", $text)) . "\n";
     }

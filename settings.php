@@ -95,7 +95,7 @@ if ($hassiteconfig) {
             "{$plugin}/inactivitysubject",
             new lang_string('subject', $plugin),
             $placeholders,
-            get_string('defaultinactivitysubject', $plugin),
+            '',
             PARAM_TEXT,
             80
         ));
@@ -103,7 +103,7 @@ if ($hassiteconfig) {
             "{$plugin}/inactivitybody",
             new lang_string('body', $plugin),
             $placeholders,
-            get_string('defaultinactivitybody', $plugin)
+            ''
         ));
 
         // End date reminder.
@@ -129,7 +129,7 @@ if ($hassiteconfig) {
             "{$plugin}/enddatesubject",
             new lang_string('subject', $plugin),
             $placeholders,
-            get_string('defaultenddatesubject', $plugin),
+            '',
             PARAM_TEXT,
             80
         ));
@@ -137,7 +137,7 @@ if ($hassiteconfig) {
             "{$plugin}/enddatebody",
             new lang_string('body', $plugin),
             $placeholders,
-            get_string('defaultenddatebody', $plugin)
+            ''
         ));
     }
 }

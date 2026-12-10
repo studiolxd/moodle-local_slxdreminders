@@ -41,7 +41,8 @@ $string['defaultinactivitysubject'] = 'Te esperamos en el curso «{coursename}»
 $string['emailbutton'] = 'Ir al curso';
 $string['emailcolor'] = 'Color del correo';
 $string['emailcolor_desc'] = 'Color institucional de la cabecera, el título y el botón de los correos.';
-$string['emailfooter'] = 'Has recibido este mensaje porque tienes una matrícula activa en «{$a->coursename}» en {$a->sitename}. Es un aviso automático: no respondas a este correo. Puedes desactivar estos avisos en tus <a href="{$a->preferencesurl}">preferencias de notificaciones</a>.';
+$string['emailfooter'] = 'Has recibido este mensaje porque tienes una matrícula activa en «{$a->coursename}» en {$a->sitename}. Es un aviso automático: no respondas a este correo.';
+$string['emailfooterpreferences'] = 'Puedes desactivar estos avisos en tus <a href="{$a}">preferencias de notificaciones</a>.';
 $string['emailheadingenddate'] = 'Tu curso está a punto de finalizar';
 $string['emailheadinginactivity'] = 'Te echamos de menos';
 $string['enabled'] = 'Activado';
@@ -65,7 +66,7 @@ $string['messageprovider:enddate'] = 'Recordatorio de finalización de un curso'
 $string['messageprovider:inactivity'] = 'Aviso por inactividad en un curso';
 $string['noenddate'] = 'sin fecha de finalización';
 $string['noprogress'] = 'sin datos de progreso';
-$string['placeholders'] = 'Puedes usar estos marcadores: {firstname} (nombre), {lastname} (apellidos), {coursename} (nombre del curso), {courseurl} (enlace al curso), {days} (número de días: sin acceder o que faltan para el fin), {daystext} (lo mismo con la unidad, p. ej. «7 días»), {enddate} (fecha de finalización), {progress} (porcentaje de progreso) y {sitename} (nombre de la plataforma). Si se deja vacío, se usa el texto por defecto.';
+$string['placeholders'] = 'Puedes usar estos marcadores: {firstname} (nombre), {lastname} (apellidos), {coursename} (nombre del curso), {courseurl} (enlace al curso), {days} (número de días: sin acceder o que faltan para el fin), {daystext} (lo mismo con la unidad, p. ej. «7 días»), {enddate} (fecha de finalización), {progress} (porcentaje de progreso) y {sitename} (nombre de la plataforma). Si se deja vacío, cada alumno recibe el texto por defecto en su idioma; para escribir un texto propio en varios idiomas, usa el filtro de contenido multilenguaje.';
 $string['pluginname'] = 'Recordatorios automáticos';
 $string['privacy:metadata:core_message'] = 'Los recordatorios se envían como notificaciones a través del sistema de mensajería de Moodle.';
 $string['privacy:metadata:log'] = 'Registro de los recordatorios automáticos enviados, para no repetirlos y para estadísticas.';

@@ -41,7 +41,8 @@ $string['defaultinactivitysubject'] = 'We are waiting for you in the course "{co
 $string['emailbutton'] = 'Go to the course';
 $string['emailcolor'] = 'E-mail colour';
 $string['emailcolor_desc'] = 'Brand colour of the header, title and button of the e-mails.';
-$string['emailfooter'] = 'You are receiving this message because you have an active enrolment in "{$a->coursename}" on {$a->sitename}. This is an automatic notice: please do not reply to this e-mail. You can switch these notices off in your <a href="{$a->preferencesurl}">notification preferences</a>.';
+$string['emailfooter'] = 'You are receiving this message because you have an active enrolment in "{$a->coursename}" on {$a->sitename}. This is an automatic notice: please do not reply to this e-mail.';
+$string['emailfooterpreferences'] = 'You can switch these notices off in your <a href="{$a}">notification preferences</a>.';
 $string['emailheadingenddate'] = 'Your course is about to end';
 $string['emailheadinginactivity'] = 'We miss you';
 $string['enabled'] = 'Enabled';
@@ -65,7 +66,7 @@ $string['messageprovider:enddate'] = 'Course end reminder';
 $string['messageprovider:inactivity'] = 'Course inactivity reminder';
 $string['noenddate'] = 'no end date';
 $string['noprogress'] = 'no progress data';
-$string['placeholders'] = 'You can use these placeholders: {firstname}, {lastname}, {coursename}, {courseurl}, {days} (number of days without access or left until the end), {daystext} (the same with the unit, e.g. "7 days"), {enddate} (end date), {progress} (progress percentage) and {sitename}. If left empty, the default text is used.';
+$string['placeholders'] = 'You can use these placeholders: {firstname}, {lastname}, {coursename}, {courseurl}, {days} (number of days without access or left until the end), {daystext} (the same with the unit, e.g. "7 days"), {enddate} (end date), {progress} (progress percentage) and {sitename}. If left empty, each learner gets the default text in their own language; to write your own text in several languages, use the multi-language content filter.';
 $string['pluginname'] = 'Automatic reminders';
 $string['privacy:metadata:core_message'] = 'Reminders are sent as notifications through the Moodle messaging system.';
 $string['privacy:metadata:log'] = 'Log of the automatic reminders sent, to avoid duplicates and for statistics.';

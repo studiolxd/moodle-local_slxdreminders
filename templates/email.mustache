@@ -27,7 +27,8 @@
     * body - Body HTML (already escaped)
     * buttonurl - Course URL
     * buttontext - Button label
-    * footer - Footer HTML
+    * footer - Footer HTML: why the learner gets the e-mail
+    * footerpreferences - Footer HTML: link to the notification preferences
 
     Example context (json):
     {
@@ -38,7 +39,8 @@
         "body": "<p>Hola, Ana:</p><p>Llevas 8 días sin entrar en el curso.</p>",
         "buttonurl": "https://example.com/course/view.php?id=2",
         "buttontext": "Ir al curso",
-        "footer": "Has recibido este mensaje porque tienes una matrícula activa."
+        "footer": "Has recibido este mensaje porque tienes una matrícula activa.",
+        "footerpreferences": "Puedes desactivar estos avisos en tus <a href=\"https://example.com/message/notificationpreferences.php\">preferencias de notificaciones</a>."
     }
 }}
 <div lang="{{lang}}" style="margin:0;padding:24px 0;background-color:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
@@ -53,7 +55,7 @@
 <tr><td style="padding:8px 32px 32px 32px;">
 <a href="{{buttonurl}}" style="display:inline-block;background-color:{{color}};color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;padding:12px 28px;border-radius:6px;">{{buttontext}}</a>
 </td></tr>
-<tr><td style="padding:20px 32px;background-color:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.5;color:#4b5563;">{{{footer}}}</td></tr>
+<tr><td style="padding:20px 32px;background-color:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.5;color:#4b5563;">{{{footer}}} {{{footerpreferences}}}</td></tr>
 </table>
 </td></tr>
 </table>
