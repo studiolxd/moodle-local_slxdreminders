@@ -1,229 +1,234 @@
-# Recordatorios automáticos (`local_slxdreminders`)
+# Automatic reminders (`local_slxdreminders`)
 
-Plugin local de Moodle que envía **correos automáticos al alumnado** para favorecer el seguimiento de los
-cursos de autoformación (sin tutor):
+Español: [README.es.md](README.es.md)
 
-1. **Aviso por inactividad**: a quien lleva *N* días sin entrar en un curso que no ha completado.
-2. **Recordatorio de finalización**: a quien no ha completado el curso cuando se acerca la fecha de fin.
+Moodle local plugin that sends **automatic e-mails to learners** to support follow-up in self-paced courses (without
+a tutor):
 
-Desarrollado por Studio LXD. Es genérico: los textos, el color de los correos y los roles destinatarios se configuran en los ajustes.
+1. **Inactivity reminder**: to learners who have not accessed a course they have not completed for *N* days.
+2. **End date reminder**: to learners who have not completed the course when its end date is approaching.
 
-## Necesidad que cubre
+Developed by Studio LXD. It is generic: the texts, the colour of the e-mails and the recipient roles are set in the
+settings.
 
-Envío automatizado de correos electrónicos al alumnado para favorecer el seguimiento de la formación: al menos
-avisos automáticos por inactividad durante un periodo determinado y recordatorios cuando se acerca la fecha de
-finalización de la acción formativa, configurables por la organización y respetando la protección de datos.
+## What it is for
 
-| Exigencia | Cómo se cumple |
+Automated e-mails to learners to support follow-up of their training: at least automatic reminders after a given
+period of inactivity, and reminders when the end date of the training is approaching, configurable by the
+organisation and respecting data protection.
+
+| Requirement | How it is met |
 |---|---|
-| Envío automatizado | Tarea programada diaria `\local_slxdreminders\task\send_reminders` (09:00 por defecto). |
-| Avisos por inactividad durante un periodo determinado | Días sin acceder configurables (7 por defecto), con repetición cada *M* días (7) y un máximo de *K* avisos por curso (3). |
-| Recordatorio al acercarse el fin de la acción formativa | Umbrales configurables en días (por defecto «7,1»: una semana antes y el día antes). Se usa la fecha de fin del curso o la de fin de la matrícula de la persona, la que llegue antes. Un envío por umbral. |
-| Configurable por la organización | Asuntos y textos editables con marcadores, color institucional, roles destinatarios, activación por tipo y desactivación por curso. |
-| Protección de datos | Ver el apartado [Protección de datos](#protección-de-datos). |
+| Automated sending | Daily scheduled task `\local_slxdreminders\task\send_reminders` (09:00 by default). |
+| Reminders after a given period of inactivity | Configurable days without access (7 by default), repeated every *M* days (7), up to *K* reminders per course (3). |
+| Reminder when the end of the training is approaching | Configurable thresholds in days (by default "7,1": one week before and the day before). The course end date or the end of the learner's enrolment is used, whichever comes first. One e-mail per threshold. |
+| Configurable by the organisation | Editable subjects and texts with placeholders, brand colour, recipient roles, enabling per type and disabling per course. |
+| Data protection | See the [Data protection](#data-protection) section. |
 
-## Instalación
+## Installation
 
-1. Copiar la carpeta en `local/slxdreminders` (en Moodle 5.1 o superior, `public/local/slxdreminders`).
-2. Ejecutar la actualización: *Administración del sitio > Notificaciones*, o `php admin/cli/upgrade.php`.
-3. Revisar la configuración (abajo). El cron de Moodle debe estar activo para que la tarea se ejecute.
+1. Copy the folder to `local/slxdreminders` (in Moodle 5.1 or later, `public/local/slxdreminders`).
+2. Run the upgrade: *Site administration > Notifications*, or `php admin/cli/upgrade.php`.
+3. Review the configuration (below). Moodle cron must be running for the task to run.
 
-## Requisitos
+## Requirements
 
-- Moodle 4.5 a 5.3 (`requires = 2024100700`, `supported = [405, 503]`) y PHP 8.1 o superior (el mínimo que exija la versión de Moodle).
-- Cron de Moodle activo (la tarea programada es la que envía los recordatorios).
-- Sin dependencias de otros plugins.
-- Para que el marcador `{progress}` muestre un porcentaje, el curso debe tener activado el seguimiento de
-  finalización y actividades con finalización.
+- Moodle 4.5 to 5.3 (`requires = 2024100700`, `supported = [405, 503]`) and PHP 8.1 or later (the minimum required by
+  the Moodle version).
+- Moodle cron running (the scheduled task is what sends the reminders).
+- No dependencies on other plugins.
+- For the `{progress}` placeholder to show a percentage, the course must have completion tracking enabled and
+  activities with completion.
 
-## Configuración
+## Configuration
 
-### General (*Administración del sitio > Extensiones > Extensiones locales > Recordatorios automáticos*)
+### General (*Site administration > Plugins > Local plugins > Automatic reminders*)
 
-| Ajuste | Por defecto | Descripción |
+| Setting | Default | Description |
 |---|---|---|
-| Roles destinatarios | Estudiante | Solo reciben recordatorios las personas con estos roles en el curso. |
-| Color del correo | `#0f6cbf` (azul de Moodle) | Color de la cabecera, el título y el botón (conviene usar el mismo que el tema de la plataforma). |
-| Conservación del registro (días) | 365 | Los registros de envíos más antiguos se borran automáticamente. 0 = no borrar. |
+| Recipient roles | Student | Only users with one of these roles in the course receive reminders. |
+| E-mail colour | `#0f6cbf` (Moodle blue) | Colour of the header, title and button (ideally the same as the site theme). |
+| Log retention (days) | 365 | Older log entries of the reminders sent are deleted automatically. 0 = never delete. |
 
-**Aviso por inactividad**
+**Inactivity reminder**
 
-| Ajuste | Por defecto | Descripción |
+| Setting | Default | Description |
 |---|---|---|
-| Activado | Sí | Activa o desactiva este tipo de aviso en toda la plataforma. |
-| Días sin acceder | 7 | Días sin entrar en el curso para recibir el aviso. Si la persona nunca ha entrado, se cuenta desde el inicio de la matrícula. |
-| Días entre avisos | 7 | Si sigue sin entrar, el aviso se repite como pronto pasado este plazo. |
-| Máximo de avisos por curso | 3 | Número máximo de avisos por inactividad por persona y curso. |
-| Asunto / Cuerpo del mensaje | Textos en español (ver ejemplos) | Editables. Si se dejan vacíos se usa el texto por defecto en el idioma de la persona. |
+| Enabled | Yes | Enables or disables this reminder type in the whole site. |
+| Days without access | 7 | Days without accessing the course before the reminder is sent. If the learner never accessed it, days are counted from the start of the enrolment. |
+| Days between reminders | 7 | If the learner still does not access the course, the reminder is repeated after at least this number of days. |
+| Maximum reminders per course | 3 | Maximum number of inactivity reminders per learner and course. |
+| Subject / Message body | Default texts (see the examples) | Editable. If left empty, the default text in the learner's language is used. |
 
-**Recordatorio de finalización**
+**End date reminder**
 
-| Ajuste | Por defecto | Descripción |
+| Setting | Default | Description |
 |---|---|---|
-| Activado | Sí | Activa o desactiva este tipo de recordatorio en toda la plataforma. |
-| Días de antelación | `7,1` | Lista de días antes del fin en los que se envía el recordatorio. |
-| Asunto / Cuerpo del mensaje | Textos en español (ver ejemplos) | Editables. |
+| Enabled | Yes | Enables or disables this reminder type in the whole site. |
+| Days before the end | `7,1` | List of days before the end on which the reminder is sent. |
+| Subject / Message body | Default texts (see the examples) | Editable. |
 
-**Marcadores** que se pueden usar en asuntos y cuerpos:
+**Placeholders** that can be used in subjects and bodies:
 
-| Marcador | Valor |
+| Placeholder | Value |
 |---|---|
-| `{firstname}`, `{lastname}` | Nombre y apellidos de la persona. |
-| `{coursename}` | Nombre del curso. |
-| `{courseurl}` | Enlace al curso (el correo ya incluye un botón «Ir al curso»). |
-| `{days}` | Número de días: sin acceder (inactividad) o que faltan para el fin (finalización). |
-| `{daystext}` | Lo mismo con la unidad y bien concordado: «1 día», «7 días». |
-| `{enddate}` | Fecha de finalización (curso o matrícula, la primera), en la zona horaria de la persona. |
-| `{progress}` | Porcentaje de progreso del curso (`core_completion\progress`), p. ej. «40 %», o «sin datos de progreso». |
-| `{sitename}` | Nombre de la plataforma. |
+| `{firstname}`, `{lastname}` | The learner's first name and last name. |
+| `{coursename}` | Course name. |
+| `{courseurl}` | Link to the course (the e-mail already includes a "Go to the course" button). |
+| `{days}` | Number of days: without access (inactivity) or left until the end (end date). |
+| `{daystext}` | The same with the unit and the right plural: "1 day", "7 days". |
+| `{enddate}` | End date (course or enrolment, whichever comes first), in the learner's time zone. |
+| `{progress}` | Course progress percentage (`core_completion\progress`), e.g. "40 %", or "no progress data". |
+| `{sitename}` | Site name. |
 
-### Hora de envío
+### Sending time
 
-La tarea se ejecuta cada día a las 9:00 (minuto aleatorio). Se cambia en *Administración del sitio >
-Servidor > Tareas > Tareas programadas* («Enviar recordatorios automáticos al alumnado»).
+The task runs every day at 9:00 (random minute). It can be changed in *Site administration > Server > Tasks >
+Scheduled tasks* ("Send automatic reminders to learners").
 
-### Por curso
+### Per course
 
-En cada curso, *Más > Recordatorios automáticos* (capacidad `local/slxdreminders:managecourse`, que tienen
-el profesorado con edición y el gestor) permite **desactivar** cada tipo de recordatorio solo para ese curso
-y muestra cuántos recordatorios se han enviado (solo totales, sin listado de personas).
+In each course, *More > Automatic reminders* (capability `local/slxdreminders:managecourse`, "Configure the automatic
+reminders of a course", held by editing teachers and managers) lets you **switch off** each reminder type for that
+course only, and shows how many reminders have been sent (totals only, no list of learners).
 
-### Preferencias de cada persona
+### Each learner's preferences
 
-Los correos se envían con la **API de mensajería de Moodle** (proveedores `inactivity` y `enddate`), así que
-cada persona puede desactivarlos en *Preferencias > Preferencias de notificación*. Por defecto están
-activados por correo electrónico y como notificación web. El enlace a estas preferencias aparece en el
-pie de cada correo.
+The e-mails are sent through the **Moodle messaging API** (providers `inactivity` and `enddate`, "Course inactivity
+reminder" and "Course end reminder"), so each learner can switch them off in *Preferences > Notification
+preferences*. By default they are enabled by e-mail and as web notifications. The link to these preferences is in the
+footer of every e-mail.
 
-## Quién recibe recordatorios
+## Who receives reminders
 
-Solo se envían a personas que cumplen **todo** lo siguiente:
+They are only sent to learners who meet **all** of the following:
 
-- Matrícula activa (método de matriculación activado, matrícula no suspendida, dentro de sus fechas).
-- Alguno de los roles destinatarios en el contexto del curso.
-- Cuenta no eliminada, no suspendida, confirmada y con dirección de correo.
-- Curso visible, ya empezado y no finalizado (la fecha de fin del curso no ha pasado).
-- Curso **no completado** (sin finalización de curso registrada y progreso inferior al 100 %).
+- Active enrolment (enrolment method enabled, enrolment not suspended, within its dates).
+- One of the recipient roles in the course context.
+- Account not deleted, not suspended, confirmed and with an e-mail address.
+- Course visible, already started and not finished (the course end date has not passed).
+- Course **not completed** (no course completion recorded and progress below 100 %).
 
-Además:
+In addition:
 
-- **Nunca dos correos el mismo día** para la misma persona y el mismo curso: el recordatorio de finalización
-  tiene prioridad y el aviso por inactividad se pospone al día siguiente.
-- El recordatorio de finalización se envía **una vez por umbral**. Si la persona se matricula tarde, solo se
-  envía el umbral más cercano (no varios de golpe). Si se amplía la fecha de fin, los recordatorios se
-  reactivan para la nueva fecha.
-- Se aplica una tolerancia de 1 hora en los plazos para que pequeñas variaciones en la hora de ejecución
-  del cron no retrasen un aviso un día entero.
+- **Never two e-mails on the same day** for the same learner and course: the end date reminder takes priority and the
+  inactivity reminder is postponed to the next day.
+- The end date reminder is sent **once per threshold**. If the learner enrols late, only the nearest threshold is sent
+  (not several at once). If the end date is extended, the reminders are re-enabled for the new date.
+- A tolerance of 1 hour is applied to the time limits, so that small variations in when cron runs do not delay a
+  reminder by a whole day.
 
-## Ejemplos de correo
+## E-mail examples
 
-Los textos por defecto (español) son estos. Las capturas se generaron con el plugin (curso de ejemplo).
+These are the default English texts. The screenshots were generated with the plugin (sample course) and show the
+Spanish version.
 
-### Aviso por inactividad
+### Inactivity reminder
 
-![Aviso por inactividad](docs/ejemplo-inactividad.png)
+![Inactivity reminder](docs/ejemplo-inactividad.png)
 
 ```
-Asunto: Te esperamos en el curso «Competencias digitales básicas»
+Subject: We are waiting for you in the course "Basic digital skills"
 
-Hola, Ana:
+Hello Ana,
 
-Llevas 9 días sin entrar en el curso Competencias digitales básicas.
+You have not accessed the course Basic digital skills for 9 days.
 
-Tu progreso actual es: 40 %. Puedes continuar justo donde lo dejaste, a tu
-ritmo y cuando mejor te venga.
+Your current progress is: 40 %. You can pick up right where you left off,
+at your own pace and whenever suits you best.
 
-Ir al curso: https://example.com/course/view.php?id=…
+Go to the course: https://example.com/course/view.php?id=…
 ```
 
-### Recordatorio de finalización
+### End date reminder
 
-![Recordatorio de finalización](docs/ejemplo-finalizacion.png)
+![End date reminder](docs/ejemplo-finalizacion.png)
 
 ```
-Asunto: El curso «Competencias digitales básicas» finaliza el 30 de noviembre de 2026
+Subject: The course "Basic digital skills" ends on 30 November 2026
 
-Hola, Ana:
+Hello Ana,
 
-Te recordamos que el curso Competencias digitales básicas finaliza el 30 de
-noviembre de 2026 (tiempo restante: 7 días).
+This is a reminder that the course Basic digital skills ends on 30 November
+2026 (time left: 7 days).
 
-Tu progreso actual es: 65 %. Aún estás a tiempo de completarlo.
+Your current progress is: 65 %. You still have time to complete it.
 
-Si tienes cualquier duda, consulta la ayuda de la plataforma.
+If you have any questions, please check the help section of the platform.
 ```
 
-Pie común: *«Has recibido este mensaje porque tienes una matrícula activa en «…» en {nombre del sitio}.
-Es un aviso automático: no respondas a este correo. Puedes desactivar estos avisos en tus preferencias de
-notificaciones.»*
+Common footer: *"You are receiving this message because you have an active enrolment in "…" on {site name}. This is
+an automatic notice: please do not reply to this e-mail. You can switch these notices off in your notification
+preferences."*
 
-El HTML completo y la versión en texto plano de cada ejemplo están en [`docs/`](docs/). El remitente es la
-dirección *no-reply* de la plataforma.
+The full HTML and the plain-text version of each example (in Spanish) are in [`docs/`](docs/). The sender is the
+site's *no-reply* address.
 
-## Plantillas
+## Templates
 
-Toda la salida para las personas usuarias sale de plantillas Mustache, que cualquier tema puede sobrescribir en `theme/<tema>/templates/local_slxdreminders/` sin tocar el plugin.
+All the output for users comes from Mustache templates, which any theme can override in
+`theme/<theme>/templates/local_slxdreminders/` without changing the plugin.
 
-| Plantilla | Dónde se usa |
+| Template | Where it is used |
 |---|---|
-| `local_slxdreminders/email` | Versión HTML de los correos (estilos en línea). |
-| `local_slxdreminders/email_text` | Versión de texto de los correos. |
-| `local_slxdreminders/course_intro` | Introducción de la página de ajustes del curso. |
-| `local_slxdreminders/course_summary` | Resumen de recordatorios enviados en el curso (solo cifras agregadas). |
-| `local_slxdreminders/sitewide_disabled` | Aviso del formulario del curso cuando un tipo está desactivado en el sitio. |
+| `local_slxdreminders/email` | HTML version of the e-mails (inline styles). |
+| `local_slxdreminders/email_text` | Plain-text version of the e-mails. |
+| `local_slxdreminders/course_intro` | Introduction of the course settings page. |
+| `local_slxdreminders/course_summary` | Summary of the reminders sent in the course (aggregated figures only). |
+| `local_slxdreminders/sitewide_disabled` | Notice in the course form when a reminder type is disabled site-wide. |
 
-## Protección de datos
+## Data protection
 
-- **Datos mínimos en el correo**: nombre, curso, fechas y porcentaje de progreso. No se incluyen datos del
-  perfil (DNI/NIE, fecha de nacimiento, etc.).
-- **Registro mínimo** (`local_slxdreminders_log`): persona, curso, tipo, umbral y fecha de envío. Sirve para
-  no repetir avisos y para estadísticas agregadas. Se **borra automáticamente** pasados 365 días
-  (configurable), al borrar el curso y al borrar la persona.
-- **API de privacidad** implementada: exportación y borrado de los datos por persona y por curso
-  (RGPD, derechos de acceso y supresión). El contenido de los mensajes lo guarda el subsistema
-  `core_message`.
-- **Derecho de oposición**: cada persona puede desactivar los avisos en sus preferencias de notificaciones.
-- La página por curso solo muestra **totales**, nunca un listado de personas.
+- **Minimal data in the e-mail**: name, course, dates and progress percentage. No profile data (ID number, date of
+  birth, etc.) is included.
+- **Minimal log** (`local_slxdreminders_log`): learner, course, type, threshold and time sent. It is used to avoid
+  repeating reminders and for aggregated statistics. It is **deleted automatically** after 365 days (configurable),
+  when the course is deleted and when the user is deleted.
+- **Privacy API** implemented: export and deletion of the data per user and per course (GDPR rights of access and
+  erasure). The content of the messages is stored by the `core_message` subsystem.
+- **Right to object**: each learner can switch the reminders off in their notification preferences.
+- The course page only shows **totals**, never a list of learners.
 
-## Estructura
+## Structure
 
-| Fichero | Contenido |
+| File | Contents |
 |---|---|
-| `classes/manager.php` | Lógica: selección de destinatarios, plantillas, envío y registro. |
-| `classes/task/send_reminders.php` | Tarea programada diaria. |
-| `classes/privacy/provider.php` | API de privacidad. |
-| `classes/observer.php` | Limpieza al borrar cursos o personas. |
-| `classes/form/course_settings.php`, `course.php`, `lib.php` | Página de configuración por curso y enlace en el menú del curso. |
-| `db/messages.php` | Proveedores de mensajes `inactivity` y `enddate`. |
-| `db/install.xml` | Tablas `local_slxdreminders_log` y `local_slxdreminders_course`. |
-| `templates/` | Plantillas Mustache de los correos y de la página del curso (ver [Plantillas](#plantillas)). |
-| `classes/output/course_summary.php` | Datos del resumen de recordatorios del curso. |
-| `tests/` | Tests PHPUnit y Behat (ver [Pruebas](#pruebas)). |
-| `.github/workflows/ci.yml` | Integración continua con `moodle-plugin-ci` en GitHub Actions. |
+| `classes/manager.php` | Logic: recipient selection, templates, sending and logging. |
+| `classes/task/send_reminders.php` | Daily scheduled task. |
+| `classes/privacy/provider.php` | Privacy API. |
+| `classes/observer.php` | Clean-up when courses or users are deleted. |
+| `classes/form/course_settings.php`, `course.php`, `lib.php` | Course settings page and link in the course menu. |
+| `db/messages.php` | Message providers `inactivity` and `enddate`. |
+| `db/install.xml` | Tables `local_slxdreminders_log` and `local_slxdreminders_course`. |
+| `templates/` | Mustache templates of the e-mails and the course page (see [Templates](#templates)). |
+| `classes/output/course_summary.php` | Data of the course reminders summary. |
+| `tests/` | PHPUnit and Behat tests (see [Tests](#tests)). |
+| `.github/workflows/ci.yml` | Continuous integration with `moodle-plugin-ci` on GitHub Actions. |
 
-## Pruebas
+## Tests
 
-**PHPUnit** (`vendor/bin/phpunit --testsuite local_slxdreminders_testsuite`), 32 tests:
+**PHPUnit** (`vendor/bin/phpunit --testsuite local_slxdreminders_testsuite`), 34 tests:
 
-| Fichero | Qué cubre |
+| File | What it covers |
 |---|---|
-| `tests/manager_test.php` | Configuración y valores por defecto, ajustes por curso, cálculo de la fecha de fin (curso o matrícula), plantillas, construcción del mensaje (escape HTML, texto plano, color, pie), selección de destinatarios (roles, matrícula, cuenta, curso, finalización), envío completo sin duplicados, repetición y máximo de avisos por inactividad, un solo correo al día, umbrales de finalización y reactivación al ampliar la fecha, desactivación por sitio y por curso, progreso del 100 % y correo no válido, y purga del registro. |
-| `tests/task/send_reminders_test.php` | Registro y ejecución de la tarea programada. |
-| `tests/observer_test.php` | Limpieza al borrar cursos y personas. |
-| `tests/privacy/provider_test.php` | API de privacidad: metadatos, contextos, personas, exportación y borrado (`provider_testcase`). |
-| `tests/lib_test.php` | Enlace en la administración del curso solo con la capacidad y nunca en la portada. |
-| `tests/form/course_settings_test.php` | Formulario por curso y aviso de tipos desactivados en todo el sitio. |
+| `tests/manager_test.php` | Configuration and defaults, per-course settings, end date calculation (course or enrolment), templates, message building (HTML escaping, plain text, colour, footer), recipient selection (roles, enrolment, account, course, completion), full sending without duplicates, repetition and maximum of inactivity reminders, one e-mail per day, end date thresholds and re-enabling when the date is extended, disabling per site and per course, 100 % progress and invalid e-mail address, and log purging. |
+| `tests/task/send_reminders_test.php` | Registration and execution of the scheduled task. |
+| `tests/observer_test.php` | Clean-up when courses and users are deleted. |
+| `tests/privacy/provider_test.php` | Privacy API: metadata, contexts, users, export and deletion (`provider_testcase`). |
+| `tests/lib_test.php` | Link in the course administration only with the capability, and never on the front page. |
+| `tests/form/course_settings_test.php` | Course form and notice for reminder types disabled site-wide. |
+| `tests/output/course_summary_test.php` | Course reminders summary (one row per reminder type) and the templates of the course page (introduction and site-wide disabled notice). |
 
-**Behat** (`tests/behat/course_settings.feature`, etiqueta `@local_slxdreminders`): el profesorado desactiva un
-tipo de recordatorio en su curso, ve el aviso de los tipos desactivados en todo el sitio y el resumen de envíos
-tras ejecutar la tarea programada; el alumnado no ve el enlace.
+**Behat** (`tests/behat/course_settings.feature`, tag `@local_slxdreminders`): a teacher switches off a reminder type
+in their course, sees the notice for the types disabled site-wide and the summary of reminders sent after the
+scheduled task runs; learners do not see the link.
 
-## Integración continua
+## Continuous integration
 
-`.github/workflows/ci.yml` ejecuta con [moodle-plugin-ci](https://moodlehq.github.io/moodle-plugin-ci/) 4:
-phplint, phpmd (informativo), phpcs y phpdoc (0 avisos), validate, savepoints, mustache, grunt, PHPUnit y Behat
-sobre Moodle 4.5, 5.1, 5.2 y 5.3 (PHP 8.1 a 8.4, PostgreSQL 17 y MariaDB 11.4).
+`.github/workflows/ci.yml` runs with [moodle-plugin-ci](https://moodlehq.github.io/moodle-plugin-ci/) 4:
+phplint, phpmd (informational), phpcs and phpdoc (0 warnings), validate, savepoints, mustache, grunt, PHPUnit and Behat
+on Moodle 4.5, 5.1, 5.2 and 5.3 (PHP 8.1 to 8.4, PostgreSQL 17 and MariaDB 11.4).
 
-## Licencia
+## Licence
 
-GNU GPL v3 o posterior. © 2026 Studio LXD.
+GNU GPL v3 or later. © 2026 Studio LXD.
